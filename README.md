@@ -29,7 +29,9 @@ Open it at **https://siteq8.github.io/soc-tools/**
 
 Some tools do more than one job. The drawer for a job shows all of them, so Velociraptor is under Endpoints and under Forensics.
 
-Most of the list is open source, but not all of it. Graylog, Security Onion and n8n publish their code under licences with limits on commercial use. Sysmon is free from Microsoft, and AC-Hunter is a commercial product with a free edition.
+Most of the list is open source, but not all of it. Graylog, Security Onion and n8n publish their code under licences with limits on commercial use. Sysmon is free from Microsoft, AC-Hunter is a commercial product with a free edition, and TheHive has been commercial since version 5.
+
+Some projects on the list have stopped, and the line of each one says so: AlienVault OSSIM, Prelude SIEM, Apache Metron, GOSINT, Stenographer and Cuckoo Sandbox.
 
 ## Change the list
 
@@ -48,7 +50,7 @@ The numbers on the drawers are counted by the page.
 ## Limits
 
 - A place on the list is not a recommendation. The tools were not tested against one another.
-- Projects stop and change their licences. Look at the project's own page before you build on it.
+- The list was last checked in December 2026. Projects stop and change their licences, so look at the project's own page before you build on it.
 
 <!-- about -->
 ## The author and the book
