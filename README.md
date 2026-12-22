@@ -63,7 +63,7 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 - The tools a security operations centre runs on, from collecting logs to automating the response (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 - Tools for an investigation, from capturing packets to building the timeline (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- Free tools with which a newcomer can build a laboratory at home (chapter 21, People, Culture and Workforce)
+- Enough free tools for a newcomer to set up a lab at home (chapter 21, People, Culture and Workforce)
 
 The [About page](https://siteq8.github.io/soc-tools/about/) shows where each of these lands in the book.
 
@@ -85,7 +85,7 @@ The [About page](https://siteq8.github.io/soc-tools/about/) shows where each of 
 
 - الأدوات التي يقوم عليها مركز العمليات الأمنية، من جمع السجلات إلى أتمتة الاستجابة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 - أدوات التحقيق الرقمي، من التقاط الحزم إلى بناء الخط الزمني (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-- أدوات مجانية يبني بها المبتدئ مختبره في البيت (الفصل 19، المسيرة المهنية في أمن المعلومات)
+- ما يكفي المبتدئ من الأدوات المجانية ليبني مختبره في البيت (الفصل 19، المسيرة المهنية في أمن المعلومات)
 
 في [صفحة عن الأداة](https://siteq8.github.io/soc-tools/about/ar/) موضع كل إضافة من فصول الكتاب.
 
