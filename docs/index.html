@@ -1,881 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOC Tools & Open Source Repository</title>
-    <style>
-        :root {
-            --color-bg-primary: #fcfcf9;
-            --color-bg-secondary: #fffffe;
-            --color-text-primary: #13343b;
-            --color-text-secondary: #626c71;
-            --color-accent: #21808d;
-            --color-accent-hover: #1d7480;
-            --color-border: rgba(94, 82, 64, 0.2);
-            --color-card-bg: #ffffff;
-            --color-tag-bg: rgba(33, 128, 141, 0.1);
-            --color-tag-text: #21808d;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Tools, 48 tools for a security operations team</title>
+<meta name="description" content="48 tools for a security operations team, sorted by the job they do: what each one does, its licence, and links to its code and its website.">
+<meta name="author" content="Ali AlEnezi">
+<meta name="theme-color" content="#1b2529">
+<link rel="canonical" href="https://siteq8.github.io/soc-tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOC Tools">
+<meta property="og:description" content="48 tools for a security operations team, sorted by the job they do, each with its licence.">
+<meta property="og:url" content="https://siteq8.github.io/soc-tools/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<style>
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF; }
+:root {
+  --base: #263238; --deep: #1b2529; --drawer: #37474f; --drawer-on: #435660; --line: #40525a; --edge: #7d919a;
+  --ink: #f4f7f8; --soft: #bdcad0; --orange: #ffb74d; --on: #1b2529;
+  --face: 'Alexandria', system-ui, sans-serif; --margin: clamp(20px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+html { background: var(--base); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--base); color: var(--ink); font: 400 1rem/1.6 var(--face); }
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { text-wrap: pretty; }
+a { color: var(--orange); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 2 * var(--margin)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 12px 16px; background: var(--orange); color: var(--on); }
+.skip:focus { top: 12px; }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --color-bg-primary: #1f2121;
-                --color-bg-secondary: #262828;
-                --color-text-primary: #f5f5f5;
-                --color-text-secondary: rgba(167, 169, 169, 0.7);
-                --color-accent: #32b8c6;
-                --color-accent-hover: #2da6b2;
-                --color-border: rgba(119, 124, 124, 0.3);
-                --color-card-bg: #262828;
-                --color-tag-bg: rgba(50, 184, 198, 0.15);
-                --color-tag-text: #32b8c6;
-            }
-        }
+.top { background: var(--deep); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; min-height: 76px; padding-block: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.top nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-size: .9375rem; text-decoration: none; cursor: pointer; }
+.top nav > *:hover { color: var(--orange); text-decoration: underline; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.head { background: var(--deep); padding-block: clamp(28px, 4vw, 52px) clamp(36px, 5vw, 60px); }
+.head .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 88px); align-items: end; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.2; letter-spacing: -.02em; }
+.head p { margin-top: 16px; max-width: 56ch; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--soft); }
+.find { display: grid; gap: 8px; }
+.find span { font-weight: 600; font-size: .9375rem; }
+.find input { width: 100%; min-height: 52px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 4px; background: var(--base); font-size: 1.0625rem; }
+.find input::placeholder { color: var(--soft); opacity: 1; }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--color-bg-primary);
-            color: var(--color-text-primary);
-            line-height: 1.6;
-        }
+.box { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 56px; padding-block: 40px 72px; }
+.drawers { position: sticky; top: 24px; align-self: start; display: grid; gap: 6px; }
+.drawers button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 4px; background: var(--drawer); line-height: 1.3; text-align: start; cursor: pointer; }
+.drawers button:hover { background: var(--drawer-on); }
+.drawers span { color: var(--soft); font-variant-numeric: tabular-nums; }
+.drawers [aria-pressed='true'] { width: calc(100% + 24px); background: var(--orange); color: var(--on); font-weight: 600; }
+.drawers [aria-pressed='true'] span { color: var(--on); }
 
-        .header {
-            background: var(--color-card-bg);
-            border-bottom: 1px solid var(--color-border);
-            padding: 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
+.count { padding-bottom: 14px; font-weight: 600; font-size: 1.5rem; line-height: 1.35; }
+table { width: 100%; border-collapse: collapse; }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+th, td { padding: 18px 28px 18px 0; border-top: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { width: 24%; font-weight: 600; font-size: 1.0625rem; line-height: 1.5; }
+th small { display: block; font-weight: 400; font-size: .875rem; color: var(--soft); }
+td:nth-child(2) { color: var(--soft); }
+td em { display: block; margin-top: 4px; font-style: normal; color: var(--orange); }
+td:nth-child(3) { width: 17%; font-size: .9375rem; }
+td:last-child { width: 5.5rem; padding-inline-end: 0; font-size: .9375rem; }
+td:last-child a { display: block; width: fit-content; }
+td:last-child a + a { margin-top: 6px; }
+.job th { width: auto; padding-block: 44px 14px; border-top: 0; }
+tbody:first-of-type .job th { padding-top: 0; }
+.job h2 { font-size: 1.5rem; line-height: 1.35; }
+.none { padding-block: 40px; border-top: 1px solid var(--line); color: var(--soft); }
+.note { margin-top: 36px; max-width: 68ch; color: var(--soft); }
 
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            font-size: 28px;
-            margin-bottom: 8px;
-            color: var(--color-text-primary);
-        }
-
-        .subtitle {
-            color: var(--color-text-secondary);
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .controls {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .search-box {
-            flex: 1;
-            min-width: 250px;
-            padding: 10px 16px;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            font-size: 14px;
-            background: var(--color-bg-primary);
-            color: var(--color-text-primary);
-            transition: border-color 0.2s;
-        }
-
-        .search-box:focus {
-            outline: none;
-            border-color: var(--color-accent);
-        }
-
-        .filter-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 8px 16px;
-            border: 1px solid var(--color-border);
-            border-radius: 6px;
-            background: var(--color-bg-secondary);
-            color: var(--color-text-primary);
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.2s;
-        }
-
-        .filter-btn:hover {
-            background: var(--color-tag-bg);
-            border-color: var(--color-accent);
-        }
-
-        .filter-btn.active {
-            background: var(--color-accent);
-            color: white;
-            border-color: var(--color-accent);
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 24px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        .stat-card {
-            background: var(--color-card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid var(--color-border);
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: 600;
-            color: var(--color-accent);
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 13px;
-            color: var(--color-text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 20px;
-        }
-
-        .tool-card {
-            background: var(--color-card-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 24px;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            border-color: var(--color-accent);
-        }
-
-        .tool-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 12px;
-        }
-
-        .tool-name {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--color-text-primary);
-            margin-bottom: 4px;
-        }
-
-        .tool-license {
-            font-size: 11px;
-            background: var(--color-tag-bg);
-            color: var(--color-tag-text);
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: 500;
-        }
-
-        .tool-description {
-            color: var(--color-text-secondary);
-            font-size: 14px;
-            margin-bottom: 16px;
-            line-height: 1.5;
-        }
-
-        .tool-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-
-        .tag {
-            font-size: 11px;
-            padding: 4px 10px;
-            border-radius: 4px;
-            background: var(--color-tag-bg);
-            color: var(--color-tag-text);
-            font-weight: 500;
-        }
-
-        .tool-features {
-            list-style: none;
-            margin-bottom: 16px;
-        }
-
-        .tool-features li {
-            font-size: 13px;
-            color: var(--color-text-secondary);
-            padding: 4px 0;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .tool-features li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--color-accent);
-            font-weight: bold;
-        }
-
-        .tool-links {
-            display: flex;
-            gap: 8px;
-            padding-top: 16px;
-            border-top: 1px solid var(--color-border);
-        }
-
-        .tool-link {
-            flex: 1;
-            padding: 8px 12px;
-            background: var(--color-accent);
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 13px;
-            text-align: center;
-            transition: background 0.2s;
-            font-weight: 500;
-        }
-
-        .tool-link:hover {
-            background: var(--color-accent-hover);
-        }
-
-        .tool-link.secondary {
-            background: transparent;
-            border: 1px solid var(--color-border);
-            color: var(--color-text-primary);
-        }
-
-        .tool-link.secondary:hover {
-            background: var(--color-tag-bg);
-            border-color: var(--color-accent);
-        }
-
-        .no-results {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--color-text-secondary);
-        }
-
-        .no-results-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
-
-        @media (max-width: 768px) {
-            .tools-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .controls {
-                flex-direction: column;
-            }
-
-            .search-box {
-                width: 100%;
-            }
-        }
-    </style>
+@media (max-width: 1000px) {
+  .head .wrap { grid-template-columns: minmax(0, 1fr); }
+  .box { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; }
+  .drawers { position: static; grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr)); }
+  .drawers [aria-pressed='true'] { width: 100%; }
+}
+@media (max-width: 720px) {
+  .top .wrap { column-gap: 16px; }
+  .top nav { column-gap: 16px; }
+  .drawers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drawers button { min-height: 48px; padding-inline: 12px; font-size: .9375rem; }
+  table, tbody { display: block; }
+  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; padding-block: 18px; border-top: 1px solid var(--line); }
+  th, td, td:nth-child(3), td:last-child { width: auto; padding: 0; border: 0; }
+  td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  td:nth-child(3) { max-width: 9.5rem; text-align: end; line-height: 1.5; color: var(--soft); }
+  td:last-child { grid-column: 1 / -1; display: flex; gap: 24px; }
+  td:last-child a, td:last-child a + a { display: inline-flex; align-items: center; min-height: 32px; margin: 0; }
+  .job { display: block; padding-block: 28px 12px; border-top: 0; }
+  .job th, tbody:first-of-type .job th { display: block; padding: 0; }
+  tbody:first-of-type .job { padding-top: 0; }
+}
+</style>
+<meta property="og:image" content="https://siteq8.github.io/soc-tools/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-    <div class="header">
-        <div class="header-content">
-            <h1>🛡️ SOC Tools &amp; Open Source Repository</h1>
-            <p class="subtitle">Comprehensive collection of Security Operations Center tools and open-source security solutions</p>
-            <div class="controls">
-                <input type="text" id="searchBox" class="search-box" placeholder="Search tools by name, description, or features...">
-                <div class="filter-group">
-                    <button class="filter-btn active" data-category="all">All</button>
-                    <button class="filter-btn" data-category="SIEM">SIEM</button>
-                    <button class="filter-btn" data-category="XDR">XDR/EDR</button>
-                    <button class="filter-btn" data-category="SOAR">SOAR</button>
-                    <button class="filter-btn" data-category="IDS/IPS">IDS/IPS</button>
-                    <button class="filter-btn" data-category="Threat Intel">Threat Intel</button>
-                    <button class="filter-btn" data-category="Forensics">Forensics</button>
-                    <button class="filter-btn" data-category="Monitoring">Monitoring</button>
-                </div>
-            </div>
-        </div>
+<a class="skip" href="#tools">Skip to the tools</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="about/mark.svg" width="44" height="44" alt=""><span>SOC Tools</span></a>
+    <nav aria-label="Links">
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <a href="https://github.com/SiteQ8/soc-tools">GitHub</a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="head">
+    <div class="wrap">
+      <div>
+        <h1>Tools for a security operations team</h1>
+        <p>48 tools, sorted by the job they do. The licence stands beside each one, because not all of them are open source.</p>
+      </div>
+      <label class="find"><span>Search</span><input type="search" id="searchBox" placeholder="packets, STIX, containers" autocomplete="off"></label>
     </div>
-
-    <div class="container">
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-number" id="totalTools">50</div>
-                <div class="stat-label">Total Tools</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="filteredTools">50</div>
-                <div class="stat-label">Showing</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Open Source</div>
-            </div>
-        </div>
-
-        <div class="tools-grid" id="toolsGrid"></div>
-        <div class="no-results" id="noResults" style="display: none;">
-            <div class="no-results-icon">🔍</div>
-            <h3>No tools found</h3>
-            <p>Try adjusting your search or filters</p>
-        </div>
+  </section>
+  <div class="wrap box">
+    <div class="drawers" id="drawers" role="group" aria-label="Job">
+      <button type="button" data-pick="all" aria-pressed="true">Everything <span>48</span></button>
+      <button type="button" data-pick="siem" aria-pressed="false">Logs and SIEM <span>13</span></button>
+      <button type="button" data-pick="endpoints" aria-pressed="false">Endpoints <span>6</span></button>
+      <button type="button" data-pick="ids" aria-pressed="false">Intrusion detection <span>7</span></button>
+      <button type="button" data-pick="soar" aria-pressed="false">Cases and automation <span>6</span></button>
+      <button type="button" data-pick="intel" aria-pressed="false">Threat intelligence <span>10</span></button>
+      <button type="button" data-pick="forensics" aria-pressed="false">Forensics <span>12</span></button>
+      <button type="button" data-pick="monitoring" aria-pressed="false">Monitoring <span>22</span></button>
     </div>
+    <section id="tools" aria-label="The tools">
+      <p class="count" id="count" role="status" hidden></p>
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Licence</th><th scope="col">Links</th></tr></thead>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Logs and SIEM</h2></th></tr>
+          <tr data-job="siem endpoints" data-words="XDR file integrity compliance cloud"><th scope="row">Wazuh<small>Logs and SIEM, endpoints</small></th><td>Agents on servers and workstations report to one console, which looks for attacks, changed files, known vulnerabilities and weak settings.</td><td>GPL v2</td><td><a href="https://github.com/wazuh/wazuh" aria-label="Wazuh on GitHub">GitHub</a> <a href="https://wazuh.com" aria-label="The website of Wazuh">Website</a></td></tr>
+          <tr data-job="siem monitoring" data-words="ELK"><th scope="row">Elastic Stack<small>Logs and SIEM, monitoring</small></th><td>Elasticsearch stores and searches the logs, Logstash brings them in and Kibana shows them. It has detection rules of its own.</td><td>AGPL v3, SSPL or Elastic 2.0</td><td><a href="https://github.com/elastic/elasticsearch" aria-label="Elastic Stack on GitHub">GitHub</a> <a href="https://www.elastic.co" aria-label="The website of Elastic Stack">Website</a></td></tr>
+          <tr data-job="siem monitoring"><th scope="row">OpenSearch<small>Logs and SIEM, monitoring</small></th><td>Stores, searches and charts logs, and has a plugin for security analytics. It began as a fork of Elasticsearch and Kibana.</td><td>Apache 2.0</td><td><a href="https://github.com/opensearch-project/OpenSearch" aria-label="OpenSearch on GitHub">GitHub</a> <a href="https://opensearch.org" aria-label="The website of OpenSearch">Website</a></td></tr>
+          <tr data-job="siem monitoring" data-words="dashboards"><th scope="row">Graylog<small>Logs and SIEM, monitoring</small></th><td>Collects logs from any source, splits them into fields and alerts when a search finds something.</td><td>SSPL</td><td><a href="https://github.com/Graylog2/graylog2-server" aria-label="Graylog on GitHub">GitHub</a> <a href="https://graylog.org" aria-label="The website of Graylog">Website</a></td></tr>
+          <tr data-job="siem monitoring" data-words="ELK visualization"><th scope="row">Kibana<small>Logs and SIEM, monitoring</small></th><td>Searches what Elasticsearch holds and draws it as charts and dashboards.</td><td>AGPL v3, SSPL or Elastic 2.0</td><td><a href="https://github.com/elastic/kibana" aria-label="Kibana on GitHub">GitHub</a> <a href="https://www.elastic.co/kibana" aria-label="The website of Kibana">Website</a></td></tr>
+          <tr data-job="siem monitoring" data-words="ELK pipeline parsing"><th scope="row">Logstash<small>Logs and SIEM, monitoring</small></th><td>Takes in log data, reshapes it and passes it on to a store such as Elasticsearch.</td><td>Apache 2.0, some parts Elastic</td><td><a href="https://github.com/elastic/logstash" aria-label="Logstash on GitHub">GitHub</a> <a href="https://www.elastic.co/logstash" aria-label="The website of Logstash">Website</a></td></tr>
+          <tr data-job="siem intel" data-words="signatures detection engineering"><th scope="row">Sigma<small>Logs and SIEM, threat intelligence</small></th><td>A common format for detection rules. A rule written once in YAML is turned into the query language of your SIEM.</td><td>DRL 1.1</td><td><a href="https://github.com/SigmaHQ/sigma" aria-label="Sigma on GitHub">GitHub</a> <a href="https://sigmahq.io" aria-label="The website of Sigma">Website</a></td></tr>
+          <tr data-job="siem" data-words="correlation asset discovery"><th scope="row">AlienVault OSSIM<small>Logs and SIEM</small></th><td>Gathers events from several detection tools in one console and connects the related ones. <em>AlienVault belongs to LevelBlue today.</em></td><td>GPL v2</td><td><a href="https://levelblue.com" aria-label="The website of AlienVault OSSIM">Website</a></td></tr>
+          <tr data-job="siem" data-words="correlation"><th scope="row">Prelude SIEM<small>Logs and SIEM</small></th><td>Gathers the alerts of different sensors in one format, IDMEF, and connects the related ones.</td><td>GPL v2</td><td><a href="https://github.com/Prelude-SIEM" aria-label="Prelude SIEM on GitHub">GitHub</a> <a href="https://www.prelude-siem.org" aria-label="The website of Prelude SIEM">Website</a></td></tr>
+          <tr data-job="siem" data-words="big data"><th scope="row">Apache Metron<small>Logs and SIEM</small></th><td>Enriched and searched security events at a very large scale, on Hadoop. <em>Retired by the Apache Software Foundation in 2020.</em></td><td>Apache 2.0</td><td><a href="https://github.com/apache/metron" aria-label="Apache Metron on GitHub">GitHub</a> <a href="https://metron.apache.org" aria-label="The website of Apache Metron">Website</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Endpoints</h2></th></tr>
+          <tr data-job="endpoints forensics" data-words="VQL hunt artifacts remote EDR"><th scope="row">Velociraptor<small>Endpoints, forensics</small></th><td>Puts one question to every machine at once, in its own query language, and collects files and traces from them.</td><td>AGPL v3</td><td><a href="https://github.com/Velocidex/velociraptor" aria-label="Velociraptor on GitHub">GitHub</a> <a href="https://docs.velociraptor.app" aria-label="The website of Velociraptor">Website</a></td></tr>
+          <tr data-job="endpoints monitoring" data-words="processes Linux macOS Windows"><th scope="row">osquery<small>Endpoints, monitoring</small></th><td>Answers questions about a computer in SQL: what is running, who is signed in, what starts by itself.</td><td>Apache 2.0 or GPL v2</td><td><a href="https://github.com/osquery/osquery" aria-label="osquery on GitHub">GitHub</a> <a href="https://osquery.io" aria-label="The website of osquery">Website</a></td></tr>
+          <tr data-job="endpoints monitoring" data-words="Sysinternals drivers"><th scope="row">Sysmon<small>Endpoints, monitoring</small></th><td>A Windows service that writes new processes, network connections and file changes to the event log.</td><td>Microsoft</td><td><a href="https://learn.microsoft.com/sysinternals/downloads/sysmon" aria-label="The website of Sysmon">Website</a></td></tr>
+          <tr data-job="endpoints forensics" data-words="remote live forensics hunt artifacts"><th scope="row">GRR Rapid Response<small>Endpoints, forensics</small></th><td>Collects files and other evidence from many machines at a distance.</td><td>Apache 2.0</td><td><a href="https://github.com/google/grr" aria-label="GRR Rapid Response on GitHub">GitHub</a> <a href="https://grr-doc.readthedocs.io" aria-label="The website of GRR Rapid Response">Website</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Intrusion detection</h2></th></tr>
+          <tr data-job="ids" data-words="IPS PCAP packets file extraction"><th scope="row">Suricata<small>Intrusion detection</small></th><td>Matches network traffic against rules and writes an alert, or drops the traffic when it sits in line.</td><td>GPL v2</td><td><a href="https://github.com/OISF/suricata" aria-label="Suricata on GitHub">GitHub</a> <a href="https://suricata.io" aria-label="The website of Suricata">Website</a></td></tr>
+          <tr data-job="ids" data-words="IPS packets"><th scope="row">Snort<small>Intrusion detection</small></th><td>Matches network traffic against rules, to report an attack or to block it.</td><td>GPL v2</td><td><a href="https://github.com/snort3/snort3" aria-label="Snort on GitHub">GitHub</a> <a href="https://www.snort.org" aria-label="The website of Snort">Website</a></td></tr>
+          <tr data-job="ids monitoring" data-words="NSM scripts"><th scope="row">Zeek<small>Intrusion detection, monitoring</small></th><td>Turns network traffic into logs of every connection, file and protocol for an analyst to search. <em>Once called Bro.</em></td><td>BSD 3-Clause</td><td><a href="https://github.com/zeek/zeek" aria-label="Zeek on GitHub">GitHub</a> <a href="https://zeek.org" aria-label="The website of Zeek">Website</a></td></tr>
+          <tr data-job="ids monitoring siem" data-words="threat hunting PCAP packets"><th scope="row">Security Onion<small>Intrusion detection, monitoring, logs and SIEM</small></th><td>A Linux distribution that puts Suricata, Zeek, full packet capture and a search console on one sensor.</td><td>Elastic 2.0</td><td><a href="https://github.com/Security-Onion-Solutions/securityonion" aria-label="Security Onion on GitHub">GitHub</a> <a href="https://securityonionsolutions.com" aria-label="The website of Security Onion">Website</a></td></tr>
+          <tr data-job="ids monitoring" data-words="Kubernetes eBPF runtime cloud"><th scope="row">Falco<small>Intrusion detection, monitoring</small></th><td>Watches what hosts and containers do while they run and alerts when something breaks a rule.</td><td>Apache 2.0</td><td><a href="https://github.com/falcosecurity/falco" aria-label="Falco on GitHub">GitHub</a> <a href="https://falco.org" aria-label="The website of Falco">Website</a></td></tr>
+          <tr data-job="ids monitoring endpoints" data-words="HIDS file integrity"><th scope="row">OSSEC<small>Intrusion detection, monitoring, endpoints</small></th><td>Watches a host from the inside: its logs, its files, its policy and the signs of a rootkit.</td><td>GPL v2</td><td><a href="https://github.com/ossec/ossec-hids" aria-label="OSSEC on GitHub">GitHub</a> <a href="https://www.ossec.net" aria-label="The website of OSSEC">Website</a></td></tr>
+          <tr data-job="ids monitoring" data-words="IPS traffic shaping"><th scope="row">pfSense<small>Intrusion detection, monitoring</small></th><td>A firewall and router with VPN. Suricata or Snort can be added to it as a package.</td><td>Apache 2.0</td><td><a href="https://github.com/pfsense/pfsense" aria-label="pfSense on GitHub">GitHub</a> <a href="https://www.pfsense.org" aria-label="The website of pfSense">Website</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Cases and automation</h2></th></tr>
+          <tr data-job="soar" data-words="incident response case management MISP"><th scope="row">TheHive<small>Cases and automation</small></th><td>Holds the cases of a response team: the tasks, the evidence and who did what. <em>Version 4, the one on GitHub, is no longer maintained. Version 5 is a commercial product.</em></td><td>AGPL v3</td><td><a href="https://github.com/TheHive-Project/TheHive" aria-label="TheHive on GitHub">GitHub</a> <a href="https://strangebee.com" aria-label="The website of TheHive">Website</a></td></tr>
+          <tr data-job="soar intel" data-words="analyzers observables responders"><th scope="row">Cortex<small>Cases and automation, threat intelligence</small></th><td>Sends an address, a file or a hash to several analysis services at once and brings the answers back to the case.</td><td>AGPL v3</td><td><a href="https://github.com/TheHive-Project/Cortex" aria-label="Cortex on GitHub">GitHub</a> <a href="https://strangebee.com" aria-label="The website of Cortex">Website</a></td></tr>
+          <tr data-job="soar" data-words="automation webhook playbooks"><th scope="row">Shuffle<small>Cases and automation</small></th><td>Connects security tools in workflows drawn on the screen, so that routine steps run by themselves.</td><td>AGPL v3</td><td><a href="https://github.com/Shuffle/Shuffle" aria-label="Shuffle on GitHub">GitHub</a> <a href="https://shuffler.io" aria-label="The website of Shuffle">Website</a></td></tr>
+          <tr data-job="soar" data-words="automation ChatOps"><th scope="row">StackStorm<small>Cases and automation</small></th><td>Runs an action when an event arrives, by rules and workflows that are kept as code.</td><td>Apache 2.0</td><td><a href="https://github.com/StackStorm/st2" aria-label="StackStorm on GitHub">GitHub</a> <a href="https://stackstorm.com" aria-label="The website of StackStorm">Website</a></td></tr>
+          <tr data-job="soar" data-words="automation playbooks"><th scope="row">Tracecat<small>Cases and automation</small></th><td>Runs response workflows and keeps the cases, drawn on the screen or written as code.</td><td>AGPL v3</td><td><a href="https://github.com/TracecatHQ/tracecat" aria-label="Tracecat on GitHub">GitHub</a> <a href="https://tracecat.com" aria-label="The website of Tracecat">Website</a></td></tr>
+          <tr data-job="soar" data-words="automation webhooks"><th scope="row">n8n<small>Cases and automation</small></th><td>A general workflow tool that can connect alerts, tickets and chat.</td><td>Sustainable Use</td><td><a href="https://github.com/n8n-io/n8n" aria-label="n8n on GitHub">GitHub</a> <a href="https://n8n.io" aria-label="The website of n8n">Website</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Threat intelligence</h2></th></tr>
+          <tr data-job="intel" data-words="IOC STIX TAXII feeds sharing"><th scope="row">MISP<small>Threat intelligence</small></th><td>Stores indicators of compromise, links the ones that belong together and shares them with the groups you choose.</td><td>AGPL v3</td><td><a href="https://github.com/MISP/MISP" aria-label="MISP on GitHub">GitHub</a> <a href="https://www.misp-project.org" aria-label="The website of MISP">Website</a></td></tr>
+          <tr data-job="intel" data-words="CTI knowledge graph"><th scope="row">OpenCTI<small>Threat intelligence</small></th><td>Keeps what you know about groups, campaigns and their tools as a map of linked facts, in the STIX 2 format.</td><td>Apache 2.0</td><td><a href="https://github.com/OpenCTI-Platform/opencti" aria-label="OpenCTI on GitHub">GitHub</a> <a href="https://www.opencti.io" aria-label="The website of OpenCTI">Website</a></td></tr>
+          <tr data-job="intel" data-words="TTP IOC API"><th scope="row">Yeti<small>Threat intelligence</small></th><td>Gathers observables, indicators and the habits of attackers in one place that other tools can query.</td><td>Apache 2.0</td><td><a href="https://github.com/yeti-platform/yeti" aria-label="Yeti on GitHub">GitHub</a> <a href="https://yeti-platform.github.io" aria-label="The website of Yeti">Website</a></td></tr>
+          <tr data-job="intel forensics" data-words="pattern rules signatures"><th scope="row">YARA<small>Threat intelligence, forensics</small></th><td>Describes a family of malware by the text and bytes it contains, and finds the files that match.</td><td>BSD 3-Clause</td><td><a href="https://github.com/VirusTotal/yara" aria-label="YARA on GitHub">GitHub</a> <a href="https://virustotal.github.io/yara" aria-label="The website of YARA">Website</a></td></tr>
+          <tr data-job="intel monitoring" data-words="beacon C2 DNS tunnel threat hunting"><th scope="row">RITA<small>Threat intelligence, monitoring</small></th><td>Reads Zeek logs and finds hosts that call one address at regular intervals, which is how malware often reaches its operator.</td><td>GPL v3</td><td><a href="https://github.com/activecm/rita" aria-label="RITA on GitHub">GitHub</a> <a href="https://www.activecountermeasures.com/free-tools/rita" aria-label="The website of RITA">Website</a></td></tr>
+          <tr data-job="intel monitoring" data-words="beacon C2 threat hunting"><th scope="row">AC-Hunter<small>Threat intelligence, monitoring</small></th><td>Studies Zeek logs and ranks the hosts that behave like a compromised machine. <em>Has a free community edition.</em></td><td>Commercial</td><td><a href="https://www.activecountermeasures.com" aria-label="The website of AC-Hunter">Website</a></td></tr>
+          <tr data-job="intel" data-words="IOC"><th scope="row">GOSINT<small>Threat intelligence</small></th><td>Collects indicators from public sources, cleans them and prepares them for export.</td><td>Open source</td><td><a href="https://github.com/ciscocsirt/gosint" aria-label="GOSINT on GitHub">GitHub</a></td></tr>
+          <tr data-job="intel" data-words="integration events"><th scope="row">OpenDXL<small>Threat intelligence</small></th><td>A message bus over which security products tell one another what they have seen.</td><td>Apache 2.0</td><td><a href="https://github.com/opendxl" aria-label="OpenDXL on GitHub">GitHub</a> <a href="https://www.opendxl.com" aria-label="The website of OpenDXL">Website</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Forensics</h2></th></tr>
+          <tr data-job="forensics monitoring" data-words="PCAP protocol"><th scope="row">Wireshark<small>Forensics, monitoring</small></th><td>Opens captured or live traffic and shows every field of every packet.</td><td>GPL v2</td><td><a href="https://github.com/wireshark/wireshark" aria-label="Wireshark on GitHub">GitHub</a> <a href="https://www.wireshark.org" aria-label="The website of Wireshark">Website</a></td></tr>
+          <tr data-job="forensics monitoring" data-words="PCAP capture sessions"><th scope="row">Arkime<small>Forensics, monitoring</small></th><td>Records whole packets, indexes them and finds one session in weeks of traffic. <em>Once called Moloch.</em></td><td>Apache 2.0</td><td><a href="https://github.com/arkime/arkime" aria-label="Arkime on GitHub">GitHub</a> <a href="https://arkime.com" aria-label="The website of Arkime">Website</a></td></tr>
+          <tr data-job="forensics siem" data-words="PCAP packets ICS OT"><th scope="row">Malcolm<small>Forensics, logs and SIEM</small></th><td>Puts Arkime, Zeek and Suricata together to study captured traffic, industrial protocols included.</td><td>Open source</td><td><a href="https://github.com/cisagov/Malcolm" aria-label="Malcolm on GitHub">GitHub</a></td></tr>
+          <tr data-job="forensics monitoring" data-words="PCAP capture"><th scope="row">Stenographer<small>Forensics, monitoring</small></th><td>Writes every packet to disk at high speed and gives back the few you ask for.</td><td>Apache 2.0</td><td><a href="https://github.com/google/stenographer" aria-label="Stenographer on GitHub">GitHub</a></td></tr>
+          <tr data-job="forensics monitoring" data-words="PCAP packets"><th scope="row">Zui<small>Forensics, monitoring</small></th><td>A desktop program for searching packet captures and Zeek logs. <em>Once called Brim.</em></td><td>BSD 3-Clause</td><td><a href="https://github.com/brimdata/zui" aria-label="Zui on GitHub">GitHub</a> <a href="https://zui.brimdata.io" aria-label="The website of Zui">Website</a></td></tr>
+          <tr data-job="forensics" data-words="collaboration"><th scope="row">Timesketch<small>Forensics</small></th><td>Lets several analysts work on one timeline of an incident, marking events and writing beside them.</td><td>Apache 2.0</td><td><a href="https://github.com/google/timesketch" aria-label="Timesketch on GitHub">GitHub</a> <a href="https://timesketch.org" aria-label="The website of Timesketch">Website</a></td></tr>
+          <tr data-job="forensics" data-words="log2timeline artifacts"><th scope="row">Plaso<small>Forensics</small></th><td>Reads the traces on a disk image and puts them on one timeline, which Timesketch can open.</td><td>Apache 2.0</td><td><a href="https://github.com/log2timeline/plaso" aria-label="Plaso on GitHub">GitHub</a> <a href="https://plaso.readthedocs.io" aria-label="The website of Plaso">Website</a></td></tr>
+          <tr data-job="forensics" data-words="malware"><th scope="row">FAME<small>Forensics</small></th><td>Passes a suspicious file through a chain of analysis modules and puts the results in one report.</td><td>GPL v3</td><td><a href="https://github.com/certsocietegenerale/fame" aria-label="FAME on GitHub">GitHub</a> <a href="https://certsocietegenerale.github.io/fame" aria-label="The website of FAME">Website</a></td></tr>
+          <tr data-job="forensics" data-words="malware analysis"><th scope="row">Cuckoo Sandbox<small>Forensics</small></th><td>Runs a suspicious file in an isolated machine and records what it does. <em>No longer maintained. CAPEv2 carries the work on.</em></td><td>GPL v3</td><td><a href="https://github.com/cuckoosandbox/cuckoo" aria-label="Cuckoo Sandbox on GitHub">GitHub</a> <a href="https://cuckoosandbox.org" aria-label="The website of Cuckoo Sandbox">Website</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="job"><th colspan="4" scope="rowgroup"><h2>Monitoring</h2></th></tr>
+          <tr data-job="monitoring" data-words="metrics PromQL time series"><th scope="row">Prometheus<small>Monitoring</small></th><td>Reads measurements from your systems at set intervals, keeps them over time and alerts on them.</td><td>Apache 2.0</td><td><a href="https://github.com/prometheus/prometheus" aria-label="Prometheus on GitHub">GitHub</a> <a href="https://prometheus.io" aria-label="The website of Prometheus">Website</a></td></tr>
+          <tr data-job="monitoring" data-words="metrics charts"><th scope="row">Grafana<small>Monitoring</small></th><td>Draws dashboards from many data sources, among them Prometheus, Elasticsearch and OpenSearch.</td><td>AGPL v3</td><td><a href="https://github.com/grafana/grafana" aria-label="Grafana on GitHub">GitHub</a> <a href="https://grafana.com" aria-label="The website of Grafana">Website</a></td></tr>
+          <tr data-job="monitoring siem" data-words="logging"><th scope="row">Fluentd<small>Monitoring, logs and SIEM</small></th><td>Collects logs from many sources in one format and forwards them, with plugins for most systems.</td><td>Apache 2.0</td><td><a href="https://github.com/fluent/fluentd" aria-label="Fluentd on GitHub">GitHub</a> <a href="https://www.fluentd.org" aria-label="The website of Fluentd">Website</a></td></tr>
+          <tr data-job="monitoring" data-words="passive asset discovery fingerprint"><th scope="row">PRADS<small>Monitoring</small></th><td>Listens to traffic and works out which hosts and services are on the network, without sending anything.</td><td>GPL</td><td><a href="https://github.com/gamelinux/prads" aria-label="PRADS on GitHub">GitHub</a></td></tr>
+        </tbody>
+      </table>
+      <p class="none" id="noResults" hidden>No tool matches. Try another word, or open Everything.</p>
+      <p class="note">Projects stop, change hands and change their licences. Look at the project’s own page before you build on it. To correct a line, open an issue on GitHub.</p>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var box = document.getElementById('searchBox');
+  var buttons = Array.from(document.querySelectorAll('[data-pick]'));
+  var groups = Array.from(document.querySelectorAll('#tools tbody'));
+  var rows = Array.from(document.querySelectorAll('[data-job]')).map(function (row) {
+    return { row: row, jobs: row.dataset.job.split(' '), text: (row.textContent + ' ' + (row.dataset.words || '')).toLowerCase() };
+  });
+  var picked = 'all';
+  var label = '';
 
-    <script>
-        const tools = [
-            {
-                name: "Wazuh",
-                category: ["SIEM", "XDR"],
-                license: "GPL v2",
-                description: "Unified XDR and SIEM platform for endpoint and cloud workload protection with threat detection, vulnerability management, and compliance monitoring.",
-                features: ["File Integrity Monitoring", "Log Analysis", "Vulnerability Detection", "Cloud Security", "Configuration Assessment"],
-                github: "https://github.com/wazuh/wazuh",
-                website: "https://wazuh.com"
-            },
-            {
-                name: "TheHive",
-                category: ["SOAR", "Incident Response"],
-                license: "AGPL v3",
-                description: "Scalable security incident response platform for SOCs, CSIRTs, and CERTs with case management and investigation workflows.",
-                features: ["Case Management", "Task Assignment", "Observable Analysis", "Real-time Collaboration", "MISP Integration"],
-                github: "https://github.com/TheHive-Project/TheHive",
-                website: "https://thehive-project.org"
-            },
-            {
-                name: "Security Onion",
-                category: ["IDS/IPS", "Monitoring", "SIEM"],
-                license: "GPL v2",
-                description: "Linux distribution for intrusion detection, network security monitoring, and log management with Suricata, Zeek, and Elastic Stack.",
-                features: ["Network Monitoring", "Intrusion Detection", "Full Packet Capture", "Log Management", "Threat Hunting"],
-                github: "https://github.com/Security-Onion-Solutions/securityonion",
-                website: "https://securityonionsolutions.com"
-            },
-            {
-                name: "MISP",
-                category: ["Threat Intel"],
-                license: "AGPL v3",
-                description: "Malware Information Sharing Platform for sharing, storing, and correlating IoCs and threat intelligence with automated feeds.",
-                features: ["IOC Sharing", "Threat Correlation", "Automated Feeds", "STIX/TAXII Support", "Community Collaboration"],
-                github: "https://github.com/MISP/MISP",
-                website: "https://www.misp-project.org"
-            },
-            {
-                name: "Suricata",
-                category: ["IDS/IPS"],
-                license: "GPL v2",
-                description: "High-performance network IDS, IPS, and network security monitoring engine with multi-threading and Lua scripting support.",
-                features: ["Multi-threaded", "Protocol Detection", "File Extraction", "Lua Scripting", "PCAP Processing"],
-                github: "https://github.com/OISF/suricata",
-                website: "https://suricata.io"
-            },
-            {
-                name: "Zeek (Bro)",
-                category: ["Monitoring", "IDS/IPS"],
-                license: "BSD",
-                description: "Powerful network analysis framework focusing on security monitoring with deep protocol analysis and scripting capabilities.",
-                features: ["Protocol Analysis", "Network Forensics", "Custom Scripts", "Log Generation", "Real-time Monitoring"],
-                github: "https://github.com/zeek/zeek",
-                website: "https://zeek.org"
-            },
-            {
-                name: "Cortex",
-                category: ["SOAR", "Threat Intel"],
-                license: "AGPL v3",
-                description: "Observable analysis and active response engine for analyzing IoCs at scale through multiple analyzers and responders.",
-                features: ["Observable Analysis", "100+ Analyzers", "Active Response", "REST API", "Bulk Processing"],
-                github: "https://github.com/TheHive-Project/Cortex",
-                website: "https://thehive-project.org"
-            },
-            {
-                name: "Shuffle",
-                category: ["SOAR"],
-                license: "AGPL v3",
-                description: "Open-source SOAR platform for security orchestration and automation with drag-and-drop workflow builder.",
-                features: ["Workflow Automation", "100+ Integrations", "Drag-and-Drop UI", "Cloud/On-Prem", "Webhook Support"],
-                github: "https://github.com/Shuffle/Shuffle",
-                website: "https://shuffler.io"
-            },
-            {
-                name: "Elastic Stack (ELK)",
-                category: ["SIEM", "Monitoring"],
-                license: "Elastic v2",
-                description: "Search, analyze, and visualize log data in real-time with Elasticsearch, Logstash, and Kibana for comprehensive SIEM.",
-                features: ["Log Aggregation", "Real-time Search", "Data Visualization", "Scalable Architecture", "Machine Learning"],
-                github: "https://github.com/elastic/elasticsearch",
-                website: "https://www.elastic.co"
-            },
-            {
-                name: "Graylog",
-                category: ["SIEM", "Monitoring"],
-                license: "SSPL",
-                description: "Log management platform for collecting, indexing, and analyzing structured and unstructured data from any source.",
-                features: ["Centralized Logging", "Alerting", "Search Capabilities", "Dashboards", "Stream Processing"],
-                github: "https://github.com/Graylog2/graylog2-server",
-                website: "https://www.graylog.org"
-            },
-            {
-                name: "OpenCTI",
-                category: ["Threat Intel"],
-                license: "Apache 2.0",
-                description: "Open Cyber Threat Intelligence platform for managing cyber threat intelligence knowledge using STIX2 standards.",
-                features: ["STIX2 Schema", "Knowledge Graph", "Data Connectors", "GraphQL API", "Automated Enrichment"],
-                github: "https://github.com/OpenCTI-Platform/opencti",
-                website: "https://www.opencti.io"
-            },
-            {
-                name: "Velociraptor",
-                category: ["Forensics", "XDR"],
-                license: "AGPL v3",
-                description: "Advanced digital forensic and incident response tool for endpoint visibility with VQL query language.",
-                features: ["Endpoint Visibility", "VQL Query Language", "Artifact Collection", "Hunt Capabilities", "Remote Forensics"],
-                github: "https://github.com/Velocidex/velociraptor",
-                website: "https://docs.velociraptor.app"
-            },
-            {
-                name: "Osquery",
-                category: ["Monitoring", "XDR"],
-                license: "Apache 2.0",
-                description: "SQL-powered operating system instrumentation and monitoring for querying system data across Linux, macOS, and Windows.",
-                features: ["SQL Queries", "Cross-Platform", "Real-time Monitoring", "File Integrity", "Process Monitoring"],
-                github: "https://github.com/osquery/osquery",
-                website: "https://osquery.io"
-            },
-            {
-                name: "OSSEC",
-                category: ["IDS/IPS", "Monitoring"],
-                license: "GPL v2",
-                description: "Host-based intrusion detection system for log analysis, file integrity checking, policy monitoring, and rootkit detection.",
-                features: ["Log Analysis", "File Integrity", "Rootkit Detection", "Active Response", "Alert Notifications"],
-                github: "https://github.com/ossec/ossec-hids",
-                website: "https://www.ossec.net"
-            },
-            {
-                name: "AlienVault OSSIM",
-                category: ["SIEM"],
-                license: "GPL v2",
-                description: "Open-source SIEM with event collection, normalization, and correlation for unified security management.",
-                features: ["Event Correlation", "Asset Discovery", "Vulnerability Assessment", "Behavioral Monitoring", "Compliance"],
-                github: "https://github.com/AlienVault-OTX/OSSIM",
-                website: "https://cybersecurity.att.com"
-            },
-            {
-                name: "Arkime (Moloch)",
-                category: ["Forensics", "Monitoring"],
-                license: "Apache 2.0",
-                description: "Large-scale packet capture and indexing system with fast search capabilities for network forensics.",
-                features: ["Full Packet Capture", "Fast Indexing", "Web Interface", "PCAP Export", "Multi-viewer"],
-                github: "https://github.com/arkime/arkime",
-                website: "https://arkime.com"
-            },
-            {
-                name: "StackStorm",
-                category: ["SOAR"],
-                license: "Apache 2.0",
-                description: "Event-driven automation platform connecting triggers to actions via workflows for incident response.",
-                features: ["Event-Driven", "160+ Integration Packs", "Workflow Engine", "ChatOps Integration", "Python-based"],
-                github: "https://github.com/StackStorm/st2",
-                website: "https://stackstorm.com"
-            },
-            {
-                name: "Yeti",
-                category: ["Threat Intel"],
-                license: "Apache 2.0",
-                description: "Platform for organizing and sharing cyber threat intelligence with focus on observables and TTPs.",
-                features: ["Observable Management", "TTP Tracking", "Analytics", "API Access", "Automated Enrichment"],
-                github: "https://github.com/yeti-platform/yeti",
-                website: "https://yeti-platform.github.io"
-            },
-            {
-                name: "FAME",
-                category: ["Forensics"],
-                license: "GPL v3",
-                description: "Recursive file analysis framework for automated malware analysis with modular architecture.",
-                features: ["Automated Analysis", "Modular Design", "Multiple File Types", "Web Interface", "Collaboration"],
-                github: "https://github.com/certsocietegenerale/fame",
-                website: "https://certsocietegenerale.github.io/fame"
-            },
-            {
-                name: "Cuckoo Sandbox",
-                category: ["Forensics"],
-                license: "GPL v3",
-                description: "Automated malware analysis system for analyzing suspicious files and URLs in isolated environments.",
-                features: ["Automated Malware Analysis", "Multiple OS Support", "Network Traffic Analysis", "API Monitoring", "Reporting"],
-                github: "https://github.com/cuckoosandbox/cuckoo",
-                website: "https://cuckoosandbox.org"
-            },
-            {
-                name: "Wireshark",
-                category: ["Forensics", "Monitoring"],
-                license: "GPL v2",
-                description: "World's foremost network protocol analyzer for deep packet inspection and troubleshooting.",
-                features: ["Deep Packet Inspection", "Protocol Analysis", "Live Capture", "Display Filters", "Export Capabilities"],
-                github: "https://github.com/wireshark/wireshark",
-                website: "https://www.wireshark.org"
-            },
-            {
-                name: "n8n",
-                category: ["SOAR"],
-                license: "Sustainable Use",
-                description: "Fair-code workflow automation tool with visual editor for building complex security workflows.",
-                features: ["Visual Workflow Editor", "200+ Integrations", "Self-hosted", "Custom Nodes", "Webhooks"],
-                github: "https://github.com/n8n-io/n8n",
-                website: "https://n8n.io"
-            },
-            {
-                name: "GRR Rapid Response",
-                category: ["Forensics", "XDR"],
-                license: "Apache 2.0",
-                description: "Incident response framework for remote live forensics and hunting on endpoints at scale.",
-                features: ["Remote Forensics", "Live System Analysis", "Hunt Flows", "Artifact Collection", "Timeline Analysis"],
-                github: "https://github.com/google/grr",
-                website: "https://grr-doc.readthedocs.io"
-            },
-            {
-                name: "Sigma",
-                category: ["Threat Intel", "SIEM"],
-                license: "LGPL v3",
-                description: "Generic signature format for SIEM systems enabling rule sharing across different platforms.",
-                features: ["Platform-Agnostic Rules", "Rule Converter", "Community Rules", "YAML Format", "Integration Ready"],
-                github: "https://github.com/SigmaHQ/sigma",
-                website: "https://sigmahq.io"
-            },
-            {
-                name: "YARA",
-                category: ["Threat Intel", "Forensics"],
-                license: "BSD 3-Clause",
-                description: "Pattern matching tool for malware research and detection based on textual or binary patterns.",
-                features: ["Pattern Matching", "Malware Classification", "Rule-based Detection", "Fast Scanning", "Integration APIs"],
-                github: "https://github.com/VirusTotal/yara",
-                website: "https://virustotal.github.io/yara"
-            },
-            {
-                name: "Falco",
-                category: ["Monitoring", "IDS/IPS"],
-                license: "Apache 2.0",
-                description: "Cloud-native runtime security tool for threat and anomaly detection in containers and Kubernetes.",
-                features: ["Runtime Security", "Container Monitoring", "Kubernetes Native", "Custom Rules", "eBPF-based"],
-                github: "https://github.com/falcosecurity/falco",
-                website: "https://falco.org"
-            },
-            {
-                name: "Sysmon",
-                category: ["Monitoring"],
-                license: "Microsoft EULA",
-                description: "Windows system monitoring tool logging detailed information about process creation, network connections, and file changes.",
-                features: ["Process Monitoring", "Network Connections", "File Modifications", "Driver Loading", "Event Logging"],
-                github: "https://github.com/topics/sysmon",
-                website: "https://docs.microsoft.com/sysinternals"
-            },
-            {
-                name: "GOSINT",
-                category: ["Threat Intel"],
-                license: "BSD 3-Clause",
-                description: "Framework for collecting, processing, and exporting high-quality indicators of compromise.",
-                features: ["IOC Collection", "Data Standardization", "Multiple Sources", "Export Capabilities", "Web Interface"],
-                github: "https://github.com/cisagov/GOSINT",
-                website: "https://github.com/cisagov/GOSINT"
-            },
-            {
-                name: "Tracecat",
-                category: ["SOAR"],
-                license: "Apache 2.0",
-                description: "Open-source alternative to Tines/Splunk SOAR with no-code UI and configuration-as-code support.",
-                features: ["No-Code Workflow", "Config-as-Code", "MDR Features", "REST API", "Self-hosted"],
-                github: "https://github.com/TracecatHQ/tracecat",
-                website: "https://tracecat.com"
-            },
-            {
-                name: "pfSense",
-                category: ["IDS/IPS", "Monitoring"],
-                license: "Apache 2.0",
-                description: "Open-source firewall and router with advanced features including VPN, intrusion detection, and traffic shaping.",
-                features: ["Firewall", "VPN Support", "IDS/IPS", "Traffic Shaping", "Load Balancing"],
-                github: "https://github.com/pfsense/pfsense",
-                website: "https://www.pfsense.org"
-            },
-            {
-                name: "Prelude SIEM",
-                category: ["SIEM"],
-                license: "GPL v2",
-                description: "Hybrid IDS framework combining multiple detection technologies with correlation capabilities.",
-                features: ["Hybrid Detection", "Event Correlation", "Multi-sensor", "Centralized Management", "Alert Aggregation"],
-                github: "https://github.com/Prelude-SIEM/prelude",
-                website: "https://www.prelude-siem.org"
-            },
-            {
-                name: "Apache Metron",
-                category: ["SIEM"],
-                license: "Apache 2.0",
-                description: "Cybersecurity application framework for real-time big data analytics and threat detection.",
-                features: ["Big Data Analytics", "Real-time Processing", "Machine Learning", "Threat Intelligence", "Enrichment"],
-                github: "https://github.com/apache/metron",
-                website: "https://metron.apache.org"
-            },
-            {
-                name: "OpenDXL",
-                category: ["Threat Intel"],
-                license: "Apache 2.0",
-                description: "Data exchange layer enabling communication and coordination across security tools.",
-                features: ["Tool Integration", "Event Messaging", "Security Orchestration", "Real-time Communication", "Scalable"],
-                github: "https://github.com/opendxl",
-                website: "https://www.opendxl.com"
-            },
-            {
-                name: "Moloch (Legacy)",
-                category: ["Forensics", "Monitoring"],
-                license: "Apache 2.0",
-                description: "See Arkime - Large-scale packet capturing and indexing for network monitoring.",
-                features: ["Packet Capture", "Fast Search", "Scalable", "Web UI", "PCAP Export"],
-                github: "https://github.com/arkime/arkime",
-                website: "https://arkime.com"
-            },
-            {
-                name: "OpenSearch",
-                category: ["SIEM", "Monitoring"],
-                license: "Apache 2.0",
-                description: "Community-driven fork of Elasticsearch for search, analytics, and visualization of log data.",
-                features: ["Full-text Search", "Analytics", "Visualization", "Scalable", "Plugin Support"],
-                github: "https://github.com/opensearch-project/OpenSearch",
-                website: "https://opensearch.org"
-            },
-            {
-                name: "Snort",
-                category: ["IDS/IPS"],
-                license: "GPL v2",
-                description: "Network intrusion detection and prevention system with real-time traffic analysis and packet logging.",
-                features: ["Protocol Analysis", "Content Matching", "Packet Logging", "Real-time Alerts", "Preprocessors"],
-                github: "https://github.com/snort3/snort3",
-                website: "https://www.snort.org"
-            },
-            {
-                name: "PRADS",
-                category: ["Monitoring"],
-                license: "GPL v3",
-                description: "Passive Real-time Asset Detection System for network asset discovery and service detection.",
-                features: ["Passive Detection", "Asset Discovery", "Service Fingerprinting", "OS Detection", "Low Overhead"],
-                github: "https://github.com/gamelinux/prads",
-                website: "https://github.com/gamelinux/prads"
-            },
-            {
-                name: "Logstash",
-                category: ["SIEM", "Monitoring"],
-                license: "Elastic v2",
-                description: "Server-side data processing pipeline for ingesting, transforming, and forwarding log data.",
-                features: ["Data Ingestion", "Filtering", "Parsing", "Output Plugins", "Scalable Pipeline"],
-                github: "https://github.com/elastic/logstash",
-                website: "https://www.elastic.co/logstash"
-            },
-            {
-                name: "Kibana",
-                category: ["SIEM", "Monitoring"],
-                license: "Elastic v2",
-                description: "Data visualization and exploration tool for Elasticsearch with dashboards and analytics.",
-                features: ["Data Visualization", "Dashboards", "Search UI", "Time Series", "Geo Data"],
-                github: "https://github.com/elastic/kibana",
-                website: "https://www.elastic.co/kibana"
-            },
-            {
-                name: "Fluentd",
-                category: ["Monitoring"],
-                license: "Apache 2.0",
-                description: "Unified logging layer for collecting and forwarding log data with 500+ plugins.",
-                features: ["Log Collection", "Data Filtering", "500+ Plugins", "Buffering", "High Availability"],
-                github: "https://github.com/fluent/fluentd",
-                website: "https://www.fluentd.org"
-            },
-            {
-                name: "Prometheus",
-                category: ["Monitoring"],
-                license: "Apache 2.0",
-                description: "Systems monitoring and alerting toolkit with time series database and powerful query language.",
-                features: ["Time Series DB", "PromQL", "Pull-based Metrics", "Alerting", "Service Discovery"],
-                github: "https://github.com/prometheus/prometheus",
-                website: "https://prometheus.io"
-            },
-            {
-                name: "Grafana",
-                category: ["Monitoring"],
-                license: "AGPL v3",
-                description: "Multi-platform analytics and visualization for metrics from multiple data sources.",
-                features: ["Multi-source Visualization", "Dashboards", "Alerting", "Data Exploration", "Plugin System"],
-                github: "https://github.com/grafana/grafana",
-                website: "https://grafana.com"
-            },
-            {
-                name: "Moloch Sessions",
-                category: ["Forensics"],
-                license: "Apache 2.0",
-                description: "Session-based packet analysis tool for network forensics investigations.",
-                features: ["Session Analysis", "Packet Indexing", "Search Capabilities", "Export Functions", "Timeline View"],
-                github: "https://github.com/arkime/arkime",
-                website: "https://arkime.com"
-            },
-            {
-                name: "Brim",
-                category: ["Forensics", "Monitoring"],
-                license: "BSD 3-Clause",
-                description: "Desktop application for analyzing packet captures and Zeek logs with Zed query language.",
-                features: ["PCAP Analysis", "Zeek Log Analysis", "Zed Query Language", "Visual Interface", "Data Correlation"],
-                github: "https://github.com/brimdata/brim",
-                website: "https://www.brimdata.io"
-            },
-            {
-                name: "Malcolm",
-                category: ["Forensics", "SIEM"],
-                license: "BSD 3-Clause",
-                description: "Network traffic analysis tool suite combining Arkime, Zeek, and Suricata for comprehensive analysis.",
-                features: ["Traffic Analysis", "Multiple Tools Integration", "PCAP Processing", "File Extraction", "Searchable Archive"],
-                github: "https://github.com/cisagov/Malcolm",
-                website: "https://github.com/cisagov/Malcolm"
-            },
-            {
-                name: "Stenographer",
-                category: ["Forensics", "Monitoring"],
-                license: "Apache 2.0",
-                description: "Full packet capture solution for high-performance networks with efficient storage and retrieval.",
-                features: ["High-speed Capture", "Efficient Storage", "Query Interface", "Retention Policies", "Ring Buffer"],
-                github: "https://github.com/google/stenographer",
-                website: "https://github.com/google/stenographer"
-            },
-            {
-                name: "RITA",
-                category: ["Threat Intel", "Monitoring"],
-                license: "GPL v3",
-                description: "Real Intelligence Threat Analytics framework for detecting C2 beaconing and data exfiltration.",
-                features: ["Beacon Detection", "Long Connection Analysis", "DNS Tunneling", "Data Exfiltration", "Zeek Log Analysis"],
-                github: "https://github.com/activecm/rita",
-                website: "https://www.activecountermeasures.com/free-tools/rita"
-            },
-            {
-                name: "AC-Hunter",
-                category: ["Threat Intel", "Monitoring"],
-                license: "GPL v3",
-                description: "Network threat hunting tool analyzing Zeek logs for anomalies and suspicious activities.",
-                features: ["Threat Hunting", "Beacon Analysis", "Long Connections", "Data Exfiltration", "Automated Analysis"],
-                github: "https://github.com/activecm/ac-hunter",
-                website: "https://www.activecountermeasures.com"
-            },
-            {
-                name: "Timesketch",
-                category: ["Forensics"],
-                license: "Apache 2.0",
-                description: "Collaborative forensic timeline analysis tool for investigating timelines from multiple sources.",
-                features: ["Timeline Analysis", "Collaborative Investigation", "Graph Analysis", "Sketch Sharing", "Multiple Data Sources"],
-                github: "https://github.com/google/timesketch",
-                website: "https://timesketch.org"
-            },
-            {
-                name: "Plaso",
-                category: ["Forensics"],
-                license: "Apache 2.0",
-                description: "Log2timeline framework for creating super timelines from various forensic artifacts.",
-                features: ["Timeline Creation", "Multiple Parsers", "Artifact Extraction", "Format Conversion", "Filter Capabilities"],
-                github: "https://github.com/log2timeline/plaso",
-                website: "https://plaso.readthedocs.io"
-            }
-        ];
+  // the counts on the drawers come from the rows, so a new row needs no other change
+  buttons.forEach(function (b) {
+    var job = b.dataset.pick;
+    b.querySelector('span').textContent = rows.filter(function (r) { return job === 'all' || r.jobs.indexOf(job) > -1; }).length;
+  });
 
-        let currentCategory = 'all';
-        let searchTerm = '';
+  function show() {
+    var word = box.value.trim().toLowerCase();
+    var left = 0;
+    rows.forEach(function (r) {
+      var on = (picked === 'all' || r.jobs.indexOf(picked) > -1) && (!word || r.text.indexOf(word) > -1);
+      r.row.hidden = !on;
+      if (on) left += 1;
+    });
+    groups.forEach(function (g) {
+      g.querySelector('.job').hidden = picked !== 'all' || !g.querySelector('[data-job]:not([hidden])');
+    });
+    var count = document.getElementById('count');
+    count.hidden = !word && picked === 'all';
+    count.textContent = (picked === 'all' ? '' : label + ', ') + (left === 1 ? '1 tool' : left + ' tools');
+    document.getElementById('noResults').hidden = left > 0;
+  }
 
-        function renderTools() {
-            const grid = document.getElementById('toolsGrid');
-            const noResults = document.getElementById('noResults');
-            
-            const filtered = tools.filter(tool => {
-                const matchesCategory = currentCategory === 'all' || tool.category.includes(currentCategory);
-                const matchesSearch = searchTerm === '' || 
-                    tool.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                    tool.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                    tool.features.some(f => f.toLowerCase().includes(searchTerm.toLowerCase())) ||
-                    tool.category.some(c => c.toLowerCase().includes(searchTerm.toLowerCase()));
-                
-                return matchesCategory && matchesSearch;
-            });
-
-            document.getElementById('filteredTools').textContent = filtered.length;
-            
-            if (filtered.length === 0) {
-                grid.style.display = 'none';
-                noResults.style.display = 'block';
-                return;
-            }
-
-            grid.style.display = 'grid';
-            noResults.style.display = 'none';
-
-            grid.innerHTML = filtered.map(tool => `
-                <div class="tool-card">
-                    <div class="tool-header">
-                        <div>
-                            <div class="tool-name">${tool.name}</div>
-                        </div>
-                        <div class="tool-license">${tool.license}</div>
-                    </div>
-                    <div class="tool-description">${tool.description}</div>
-                    <div class="tool-tags">
-                        ${tool.category.map(cat => `<span class="tag">${cat}</span>`).join('')}
-                    </div>
-                    <ul class="tool-features">
-                        ${tool.features.slice(0, 4).map(feature => `<li>${feature}</li>`).join('')}
-                    </ul>
-                    <div class="tool-links">
-                        <a href="${tool.github}" target="_blank" rel="noopener noreferrer" class="tool-link">GitHub</a>
-                        ${tool.website ? `<a href="${tool.website}" target="_blank" rel="noopener noreferrer" class="tool-link secondary">Website</a>` : ''}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                currentCategory = this.dataset.category;
-                renderTools();
-            });
-        });
-
-        document.getElementById('searchBox').addEventListener('input', function(e) {
-            searchTerm = e.target.value;
-            renderTools();
-        });
-
-        document.getElementById('totalTools').textContent = tools.length;
-        renderTools();
-    </script>
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      picked = b.dataset.pick;
+      label = b.firstChild.textContent.trim();
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      show();
+    });
+  });
+  box.addEventListener('input', show);
+  if (box.value) show();
+})();
+</script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه القائمة عمل مستقل لعلي العنزي ولا تمثل أصحاب الأدوات المذكورة فيها، ووجود الأداة هنا لا يعني تزكيتها، فراجع صفحة المشروع ورخصته قبل أن تعتمد عليه.</span><span data-l="en" lang="en" dir="ltr">SOC Tools is independent work by Ali AlEnezi and does not represent the projects in it. A place on the list is not a recommendation. Read the project’s own page and its licence before you rely on it.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#drawers" hidden><h2><span data-l="ar" lang="ar" dir="rtl">اختر المهمة</span><span data-l="en" lang="en" dir="ltr">Choose the job</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط أي درج فلا يبقى في القائمة إلا أدوات تلك المهمة، والرقم عددها.</span><span data-l="en" lang="en" dir="ltr">Open a drawer and the list keeps only the tools for that job. The number says how many there are.</span></p></div>
+      <div class="sq-step" data-at=".find" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب اسم أداة أو كلمة مما تفعله.</span><span data-l="en" lang="en" dir="ltr">Type the name of a tool, or a word for what it does.</span></p></div>
+      <div class="sq-step" data-at="#tools [data-job]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سطر لكل أداة</span><span data-l="en" lang="en" dir="ltr">One line for each tool</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في السطر عمل الأداة ورخصتها، ورابط شيفرتها أو موقعها.</span><span data-l="en" lang="en" dir="ltr">What it does, its licence, and links to its code and its website.</span></p></div>
+      <div class="sq-step" data-at="#tools tr:has(em)" hidden><h2><span data-l="ar" lang="ar" dir="rtl">حال المشروع</span><span data-l="en" lang="en" dir="ltr">The state of a project</span></h2><p><span data-l="ar" lang="ar" dir="rtl">إذا توقف المشروع أو تغير اسمه أو صاحبه ذكر ذلك بالبرتقالي.</span><span data-l="en" lang="en" dir="ltr">If a project stopped, or changed its name or its owner, the line says so in orange.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="soc-tools-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
