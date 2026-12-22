@@ -58,7 +58,7 @@ h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.2; letter-s
 .drawers button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 4px; background: var(--drawer); line-height: 1.3; text-align: start; cursor: pointer; }
 .drawers button:hover { background: var(--drawer-on); }
 .drawers span { color: var(--soft); font-variant-numeric: tabular-nums; }
-.drawers [aria-pressed='true'] { width: calc(100% + 24px); background: var(--orange); color: var(--on); font-weight: 600; }
+.drawers [aria-pressed='true'], .drawers [aria-pressed='true']:hover { width: calc(100% + 24px); background: var(--orange); color: var(--on); font-weight: 600; }
 .drawers [aria-pressed='true'] span { color: var(--on); }
 
 .count { padding-bottom: 14px; font-weight: 600; font-size: 1.5rem; line-height: 1.35; }
@@ -83,7 +83,7 @@ tbody:first-of-type .job th { padding-top: 0; }
   .head .wrap { grid-template-columns: minmax(0, 1fr); }
   .box { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; }
   .drawers { position: static; grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr)); }
-  .drawers [aria-pressed='true'] { width: 100%; }
+  .drawers [aria-pressed='true'], .drawers [aria-pressed='true']:hover { width: 100%; }
 }
 @media (max-width: 720px) {
   .top .wrap { column-gap: 16px; }
@@ -248,7 +248,7 @@ tbody:first-of-type .job th { padding-top: 0; }
       g.querySelector('.job').hidden = picked !== 'all' || !g.querySelector('[data-job]:not([hidden])');
     });
     var count = document.getElementById('count');
-    count.hidden = !word && picked === 'all';
+    count.hidden = !left || (!word && picked === 'all');
     count.textContent = (picked === 'all' ? '' : label + ', ') + (left === 1 ? '1 tool' : left + ' tools');
     document.getElementById('noResults').hidden = left > 0;
   }
