@@ -6,7 +6,7 @@
 <title>SOC Tools, 48 tools for a security operations team</title>
 <meta name="description" content="48 tools for a security operations team, sorted by the job they do: what each one does, its licence, and links to its code and its website.">
 <meta name="author" content="Ali AlEnezi">
-<meta name="theme-color" content="#1b2529">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://siteq8.github.io/soc-tools/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOC Tools">
@@ -14,95 +14,108 @@
 <meta property="og:url" content="https://siteq8.github.io/soc-tools/">
 <link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <style>
-@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); }
-@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); }
-@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF; }
+/* White with hairlines, and one blue for what is chosen. The jobs stand in one line over the table. Red is kept for a project that has stopped or changed. */
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400;font-display:swap;src:url("about/fonts/cairo-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:700;font-display:swap;src:url("about/fonts/cairo-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400;font-display:swap;src:url("about/fonts/archivo-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:600;font-display:swap;src:url("about/fonts/archivo-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:700;font-display:swap;src:url("about/fonts/archivo-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root {
-  --base: #263238; --deep: #1b2529; --drawer: #37474f; --drawer-on: #435660; --line: #40525a; --edge: #7d919a;
-  --ink: #f4f7f8; --soft: #bdcad0; --orange: #ffb74d; --on: #1b2529;
-  --face: 'Alexandria', system-ui, sans-serif; --margin: clamp(20px, 4vw, 40px);
+  color-scheme: light;
+  --paper: #ffffff; --ink: #10161c; --soft: #47535f; --line: #d7dde3; --edge: #7f8b97; --accent: #1d5aa0; --bad: #a8241b;
+  --face: 'Archivo', 'Cairo', system-ui, sans-serif; --margin: clamp(16px, 4vw, 48px);
 }
 * { box-sizing: border-box; }
-html { background: var(--base); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html, body { overflow-x: clip; }
-body { margin: 0; background: var(--base); color: var(--ink); font: 400 1rem/1.6 var(--face); }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; color: var(--ink); font: 400 1.0625rem/1.5 var(--face); }
 h1, h2, p { margin: 0; }
-h1, h2 { font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 p { text-wrap: pretty; }
-a { color: var(--orange); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: 2px; }
 button, input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wrap { width: min(1240px, 100% - 2 * var(--margin)); margin-inline: auto; }
-.skip { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 12px 16px; background: var(--orange); color: var(--on); }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 12px 16px; background: var(--ink); color: var(--paper); }
 .skip:focus { top: 12px; }
 
-.top { background: var(--deep); }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; min-height: 76px; padding-block: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; min-height: 64px; padding-block: 6px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.top nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-size: .9375rem; text-decoration: none; cursor: pointer; }
-.top nav > *:hover { color: var(--orange); text-decoration: underline; }
+.top nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; cursor: pointer; }
+.top nav > *:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; }
 
-.head { background: var(--deep); padding-block: clamp(28px, 4vw, 52px) clamp(36px, 5vw, 60px); }
-.head .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 88px); align-items: end; }
-h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.2; letter-spacing: -.02em; }
-.head p { margin-top: 16px; max-width: 56ch; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--soft); }
-.find { display: grid; gap: 8px; }
-.find span { font-weight: 600; font-size: .9375rem; }
-.find input { width: 100%; min-height: 52px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 4px; background: var(--base); font-size: 1.0625rem; }
+.head { padding-block: 34px 22px; }
+.head .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 18px 56px; align-items: end; }
+h1 { max-width: 24em; font-weight: 700; font-size: clamp(1.4375rem, 1.1rem + 1.35vw, 2.0625rem); line-height: 1.2; letter-spacing: -.012em; }
+.find { display: flex; align-items: center; gap: 14px; }
+.find span { font-weight: 600; }
+.find input { flex: 1; min-width: 0; min-height: 50px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: 0; background: var(--paper); }
 .find input::placeholder { color: var(--soft); opacity: 1; }
 
-.box { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 56px; padding-block: 40px 72px; }
-.drawers { position: sticky; top: 24px; align-self: start; display: grid; gap: 6px; }
-.drawers button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 4px; background: var(--drawer); line-height: 1.3; text-align: start; cursor: pointer; }
-.drawers button:hover { background: var(--drawer-on); }
+/* the jobs, in one line that stays while the table moves under it */
+.drawers { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 0 12px; background: var(--paper); border-bottom: 1px solid var(--ink); font-size: 1rem; }
+.drawers button { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 3px 0 0; border: 0; border-bottom: 3px solid transparent; background: none; line-height: 1.25; text-align: start; white-space: nowrap; cursor: pointer; }
+.drawers button:hover { border-bottom-color: var(--line); }
 .drawers span { color: var(--soft); font-variant-numeric: tabular-nums; }
-.drawers [aria-pressed='true'], .drawers [aria-pressed='true']:hover { width: calc(100% + 24px); background: var(--orange); color: var(--on); font-weight: 600; }
-.drawers [aria-pressed='true'] span { color: var(--on); }
+.drawers [aria-pressed='true'], .drawers [aria-pressed='true']:hover { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.drawers [aria-pressed='true'] span { color: inherit; }
 
-.count { padding-bottom: 14px; font-weight: 600; font-size: 1.5rem; line-height: 1.35; }
+.box { padding-bottom: 64px; }
+.count { padding-block: 26px 12px; font-weight: 700; font-size: 1.375rem; line-height: 1.35; }
 table { width: 100%; border-collapse: collapse; }
 thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-th, td { padding: 18px 28px 18px 0; border-top: 1px solid var(--line); text-align: start; vertical-align: top; }
-th { width: 24%; font-weight: 600; font-size: 1.0625rem; line-height: 1.5; }
-th small { display: block; font-weight: 400; font-size: .875rem; color: var(--soft); }
-td:nth-child(2) { color: var(--soft); }
-td em { display: block; margin-top: 4px; font-style: normal; color: var(--orange); }
-td:nth-child(3) { width: 17%; font-size: .9375rem; }
-td:last-child { width: 5.5rem; padding-inline-end: 0; font-size: .9375rem; }
-td:last-child a { display: block; width: fit-content; }
-td:last-child a + a { margin-top: 6px; }
-.job th { width: auto; padding-block: 44px 14px; border-top: 0; }
-tbody:first-of-type .job th { padding-top: 0; }
-.job h2 { font-size: 1.5rem; line-height: 1.35; }
-.none { padding-block: 40px; border-top: 1px solid var(--line); color: var(--soft); }
-.note { margin-top: 36px; max-width: 68ch; color: var(--soft); }
+th, td { padding: 14px 32px 14px 0; border-top: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { width: 23%; font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+th small { display: block; margin-top: 1px; font-weight: 400; font-size: .9375rem; color: var(--soft); }
+td em { display: block; margin-top: 3px; font-style: normal; color: var(--bad); }
+td:nth-child(3) { width: 17%; }
+td:last-child { width: 9.75rem; padding-inline-end: 0; }
+td:last-child a + a { margin-inline-start: 16px; }
+.job th { width: auto; padding-block: 40px 11px; border-top: 0; }
+.job h2 { font-weight: 700; font-size: 1.375rem; line-height: 1.3; }
+.none { padding-block: 32px; }
+.note { padding-top: 22px; border-top: 1px solid var(--ink); color: var(--soft); }
 
+@media (max-width: 1179px) { .drawers { flex-wrap: wrap; justify-content: start; gap: 0 22px; } }
 @media (max-width: 1000px) {
   .head .wrap { grid-template-columns: minmax(0, 1fr); }
-  .box { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; }
-  .drawers { position: static; grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr)); }
-  .drawers [aria-pressed='true'], .drawers [aria-pressed='true']:hover { width: 100%; }
+  th, td { padding-inline-end: 22px; }
+  td:last-child { width: 5.5rem; }
+  td:last-child a { display: block; width: fit-content; }
+  td:last-child a + a { margin: 4px 0 0; }
 }
 @media (max-width: 720px) {
-  .top .wrap { column-gap: 16px; }
-  .top nav { column-gap: 16px; }
-  .drawers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .drawers button { min-height: 48px; padding-inline: 12px; font-size: .9375rem; }
+  .top .wrap { column-gap: 8px; min-height: 56px; }
+  .top nav { column-gap: 14px; }
+  .top nav > * { font-size: .9375rem; }
+  .brand { gap: 8px; font-size: 1.0625rem; } .brand img { width: 30px; height: 30px; }
+  .head { padding-block: 24px 18px; }
+  .drawers { position: static; display: grid; font-size: inherit; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--ink); }
+  .drawers button { justify-content: space-between; min-height: 46px; padding: 0; border-bottom: 1px solid var(--line); white-space: normal; }
+  .drawers button:nth-last-child(-n+2) { border-bottom-color: transparent; }
+  .drawers [aria-pressed='true'], .drawers [aria-pressed='true']:hover { border-bottom-color: var(--accent); }
   table, tbody { display: block; }
-  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; padding-block: 18px; border-top: 1px solid var(--line); }
+  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 20px; padding-block: 15px; border-top: 1px solid var(--line); }
   th, td, td:nth-child(3), td:last-child { width: auto; padding: 0; border: 0; }
   td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
-  td:nth-child(3) { max-width: 9.5rem; text-align: end; line-height: 1.5; color: var(--soft); }
+  td:nth-child(3) { max-width: 9.5rem; text-align: end; line-height: 1.4; padding-top: 2px; }
   td:last-child { grid-column: 1 / -1; display: flex; gap: 24px; }
   td:last-child a, td:last-child a + a { display: inline-flex; align-items: center; min-height: 32px; margin: 0; }
-  .job { display: block; padding-block: 28px 12px; border-top: 0; }
-  .job th, tbody:first-of-type .job th { display: block; padding: 0; }
-  tbody:first-of-type .job { padding-top: 0; }
+  .job { display: block; padding-block: 30px 10px; border-top: 0; }
+  .job th { display: block; padding: 0; }
+}
+@media (max-width: 380px) { .brand { font-size: 1rem; } }
+@media print {
+  .top nav, .find, .drawers { display: none; }
+  .head .wrap { display: block; }
+  tr { break-inside: avoid; }
 }
 </style>
-<meta property="og:image" content="https://siteq8.github.io/soc-tools/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/soc-tools/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="about/guide.css">
 </head>
@@ -112,7 +125,7 @@ tbody:first-of-type .job th { padding-top: 0; }
   <div class="wrap">
     <a class="brand" href="./"><img src="about/mark.svg" width="44" height="44" alt=""><span>SOC Tools</span></a>
     <nav aria-label="Links">
-      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
       <a href="https://github.com/SiteQ8/soc-tools">GitHub</a>
       <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     </nav>
@@ -122,8 +135,7 @@ tbody:first-of-type .job th { padding-top: 0; }
   <section class="head">
     <div class="wrap">
       <div>
-        <h1>Tools for a security operations team</h1>
-        <p>48 tools, sorted by the job they do. The licence stands beside each one, because not all of them are open source.</p>
+        <h1>48 tools for a security operations team, by job, each with its licence</h1>
       </div>
       <label class="find"><span>Search</span><input type="search" id="searchBox" placeholder="packets, STIX, containers" autocomplete="off"></label>
     </div>
@@ -213,7 +225,7 @@ tbody:first-of-type .job th { padding-top: 0; }
           <tr data-job="monitoring" data-words="passive asset discovery fingerprint"><th scope="row">PRADS<small>Monitoring</small></th><td>Listens to traffic and works out which hosts and services are on the network, without sending anything.</td><td>GPL</td><td><a href="https://github.com/gamelinux/prads" aria-label="PRADS on GitHub">GitHub</a></td></tr>
         </tbody>
       </table>
-      <p class="none" id="noResults" hidden>No tool matches. Try another word, or open Everything.</p>
+      <p class="none" id="noResults" hidden>No tool matches. Try another word, or choose Everything.</p>
       <p class="note">The list was last checked in December 2026. Projects stop, change hands and change their licences, so look at the project’s own page before you build on it. To correct a line, open an issue on GitHub.</p>
     </section>
   </div>
@@ -230,7 +242,7 @@ tbody:first-of-type .job th { padding-top: 0; }
   var picked = 'all';
   var label = '';
 
-  // the counts on the drawers come from the rows, so a new row needs no other change
+  // the counts beside the jobs come from the rows, so a new row needs no other change
   buttons.forEach(function (b) {
     var job = b.dataset.pick;
     b.querySelector('span').textContent = rows.filter(function (r) { return job === 'all' || r.jobs.indexOf(job) > -1; }).length;
@@ -283,10 +295,10 @@ tbody:first-of-type .job th { padding-top: 0; }
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#drawers" hidden><h2><span data-l="ar" lang="ar" dir="rtl">اختر المهمة</span><span data-l="en" lang="en" dir="ltr">Choose the job</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط أي درج فلا يبقى في القائمة إلا أدوات تلك المهمة، والرقم عددها.</span><span data-l="en" lang="en" dir="ltr">Open a drawer and the list keeps only the tools for that job. The number says how many there are.</span></p></div>
+      <div class="sq-step" data-at="#drawers" hidden><h2><span data-l="ar" lang="ar" dir="rtl">اختر المهمة</span><span data-l="en" lang="en" dir="ltr">Choose the job</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر مهمة فلا يبقى في القائمة إلا أدواتها، والرقم عددها.</span><span data-l="en" lang="en" dir="ltr">Choose a job and the list keeps only its tools. The number says how many there are.</span></p></div>
       <div class="sq-step" data-at=".find" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب اسم أداة أو كلمة مما تفعله.</span><span data-l="en" lang="en" dir="ltr">Type the name of a tool, or a word for what it does.</span></p></div>
       <div class="sq-step" data-at="#tools [data-job]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سطر لكل أداة</span><span data-l="en" lang="en" dir="ltr">One line for each tool</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في السطر عمل الأداة ورخصتها، ورابط شيفرتها أو موقعها.</span><span data-l="en" lang="en" dir="ltr">What it does, its licence, and links to its code and its website.</span></p></div>
-      <div class="sq-step" data-at="#tools tr:has(em)" hidden><h2><span data-l="ar" lang="ar" dir="rtl">حال المشروع</span><span data-l="en" lang="en" dir="ltr">The state of a project</span></h2><p><span data-l="ar" lang="ar" dir="rtl">إذا توقف المشروع أو تغير اسمه أو صاحبه ذكر ذلك بالبرتقالي.</span><span data-l="en" lang="en" dir="ltr">If a project stopped, or changed its name or its owner, the line says so in orange.</span></p></div>
+      <div class="sq-step" data-at="#tools tr:has(em)" hidden><h2><span data-l="ar" lang="ar" dir="rtl">حال المشروع</span><span data-l="en" lang="en" dir="ltr">The state of a project</span></h2><p><span data-l="ar" lang="ar" dir="rtl">إذا توقف المشروع أو تغير اسمه أو صاحبه ذكر ذلك بالأحمر.</span><span data-l="en" lang="en" dir="ltr">If a project stopped, or changed its name or its owner, the line says so in red.</span></p></div>
     </div>
     <div class="sq-go">
       <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>

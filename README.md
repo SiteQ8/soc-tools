@@ -1,19 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="SOC Tools">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> SOC Tools
 
-# SOC Tools
+<!-- film -->
+![Ten seconds of SOC Tools: 22 tools do the monitoring, and the word beacon leaves two, each with its licence beside it](docs/about/flow.gif)
 
-A list of 48 tools for a security operations team, sorted by the job they do. Each line says what the tool does, gives its licence and links to its code or its website. It is one HTML page with a search box, and it needs nothing else.
+Tools for a security operations centre by job, each with its licence.
 
-Open it at **https://siteq8.github.io/soc-tools/**
+**[Open it](https://siteq8.github.io/soc-tools/)** | [How it works](https://siteq8.github.io/soc-tools/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The list, with the drawers for each job on the left](docs/about/shot-en.webp)
+There are 48 of them, sorted by seven jobs. Each line says what the tool does, gives its licence and links to its code or its website, and says so in red when a project has stopped. It is one HTML page with a search box, and it needs nothing else.
 
 ## What is in it
 
@@ -27,7 +22,7 @@ Open it at **https://siteq8.github.io/soc-tools/**
 | Forensics | Wireshark, Arkime, Malcolm, Stenographer, Zui, Timesketch, Plaso, FAME, Cuckoo Sandbox |
 | Monitoring | Prometheus, Grafana, Fluentd, PRADS |
 
-Some tools do more than one job. The drawer for a job shows all of them, so Velociraptor is under Endpoints and under Forensics.
+Some tools do more than one job. Choosing a job shows all of them, so Velociraptor comes up under Endpoints and under Forensics.
 
 Most of the list is open source, but not all of it. Graylog, Security Onion and n8n publish their code under licences with limits on commercial use. Sysmon is free from Microsoft, AC-Hunter is a commercial product with a free edition, and TheHive has been commercial since version 5.
 
@@ -38,14 +33,19 @@ Some projects on the list have stopped, and the line of each one says so: AlienV
 Open [docs/index.html](docs/index.html) and copy a row of the table:
 
 ```html
-<tr data-job="ids monitoring" data-words="packets PCAP"><th scope="row">Name<small>Intrusion detection, monitoring</small></th><td>What it does, in one sentence.</td><td>Licence</td><td><a href="https://github.com/…">GitHub</a></td></tr>
+<tr data-job="ids monitoring" data-words="packets PCAP">
+  <th scope="row">Name<small>Intrusion detection, monitoring</small></th>
+  <td>What it does, in one sentence.</td>
+  <td>Licence</td>
+  <td><a href="https://github.com/…">GitHub</a></td>
+</tr>
 ```
 
-- `data-job` holds the drawers the tool belongs to: `siem`, `endpoints`, `ids`, `soar`, `intel`, `forensics` or `monitoring`.
+- `data-job` holds the jobs the tool does: `siem`, `endpoints`, `ids`, `soar`, `intel`, `forensics` or `monitoring`.
 - `data-words` holds other words people may search for. They are not shown.
-- A sentence inside `<em>` is printed in orange. Use it when a project has stopped, or changed its name or its owner.
+- A sentence inside `<em>` is printed in red. Use it when a project has stopped, or changed its name or its owner.
 
-The numbers on the drawers are counted by the page.
+The numbers beside the jobs are counted by the page.
 
 ## Limits
 
@@ -53,41 +53,31 @@ The numbers on the drawers are counted by the page.
 - The list was last checked in December 2026. Projects stop and change their licences, so look at the project's own page before you build on it.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-SOC Tools is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+My textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), explains what a security operations team does and leaves the names of the tools to this list. When a project stops or changes its licence I correct the list, and the chapter stays right.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The chapters explain the job and leave the names to this list. When a project stops or changes its licence the list is corrected, and the chapter stays right. It adds:
-
-- The tools a security operations centre runs on, from collecting logs to automating the response (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- Tools for an investigation, from capturing packets to building the timeline (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- Enough free tools for a newcomer to set up a lab at home (chapter 21, People, Culture and Workforce)
-
-The [About page](https://siteq8.github.io/soc-tools/about/) shows where each of these lands in the book.
+SOC Tools is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+أدوات مركز العمليات الأمنية مرتبة بحسب المهمة، مع رخصة كل واحدة.
 
-قائمة من 48 أداة يحتاج إليها فريق العمليات الأمنية، مرتبة بحسب المهمة التي تؤديها، ومع كل أداة رخصتها ورابط شيفرتها أو موقعها.
+**[افتحها](https://siteq8.github.io/soc-tools/)** | [شرحها](https://siteq8.github.io/soc-tools/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+يشرح كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) عمل فريق العمليات الأمنية ولا يسمي أدواته، أما الأسماء ففي هذه القائمة، فإذا توقف مشروع أو تغيرت رخصته عدلت القائمة وبقي الفصل صحيحا.
 
-تشرح فصول الكتاب عمل الفريق ولا تسمي الأدوات، أما الأسماء ففي هذه القائمة، فإذا توقف مشروع أو تغيرت رخصته عدلت القائمة وبقي الفصل صحيحا.
-
-- الأدوات التي يقوم عليها مركز العمليات الأمنية، من جمع السجلات إلى أتمتة الاستجابة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- أدوات التحقيق الرقمي، من التقاط الحزم إلى بناء الخط الزمني (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-- ما يكفي المبتدئ من الأدوات المجانية ليبني مختبره في البيت (الفصل 19، المسيرة المهنية في أمن المعلومات)
-
-في [صفحة عن الأداة](https://siteq8.github.io/soc-tools/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;SOC Tools من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
